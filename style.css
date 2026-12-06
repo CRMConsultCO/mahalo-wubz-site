@@ -92,6 +92,7 @@ a, button { cursor: url("assets/cursor-star.svg") 4 4, pointer; }
   transition: color 0.15s ease, background 0.15s ease;
 }
 .site-nav a:hover { color: var(--pastel-pink); background: rgba(255,47,146,0.12); }
+.site-nav a[aria-current="page"] { color: var(--pastel-pink); background: rgba(255,47,146,0.12); }
 
 .social-row { display: flex; justify-content: center; gap: 16px; }
 .social-row a { color: var(--text-sub); display: flex; width: 22px; height: 22px; transition: color 0.15s ease, transform 0.15s ease; }

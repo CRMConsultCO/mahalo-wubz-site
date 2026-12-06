@@ -4,37 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahalo Wubz</title>
-<meta name="description" content="Mahalo Wubz: links, latest drop, monthly mix, a claw machine, and a mailbox for notes.">
+<meta name="description" content="Mahalo Wubz: links, monthly mix, scrapbook, a claw machine, and a mailbox for notes.">
 
 <!--
   ============================================================
-  HOW TO EDIT THIS PAGE (no coding experience needed)
+  HOW TO EDIT THIS SITE (no coding experience needed)
   ============================================================
-  1. Open this file in any text editor, find "EDIT YOUR INFO HERE" below.
-  2. Change text/links, save, upload to GitHub (same repo, same filename).
-     It updates in about a minute.
+  This is a real multi-page site now, like puffy.jp — six separate
+  pages (index.html = Home, links.html, mix.html, gallery.html,
+  claw.html, note.html) sharing one header/nav/footer and one
+  style.css + script.js. Edit each page's own content inside its
+  "EDIT YOUR INFO HERE" block; the header/nav/footer at the top and
+  bottom of every file should stay identical across all six pages.
   - Logo: assets/logo-wordmark.png (transparent PNG, already in place).
-  - Latest drop: swap the href + track name in the ".latest-drop" block.
-  - Monthly playlist: swap the <iframe> src in #playlist for the real
-    monthly SoundCloud/Spotify embed URL once you have it — a placeholder
-    (her profile) is in there now so the section isn't empty.
-  - Gallery: each ".scrap" card is a slot — replace the placeholder SVG
-    with <img src="assets/gallery/your-photo.jpg"> when you have real
-    photos to drop in. Copy a ".scrap" block to add more.
-  - Claw machine prizes: assets/stickers/*.svg — add more by adding them
-    to the STICKERS array at the top of script.js.
-  - Pass Me a Note: the form posts to NOTE_ENDPOINT in script.js — this
-    needs a deployed Apps Script URL (see backend/note-backend.gs) before
-    notes will actually reach an inbox. Until then the form still animates
-    but shows a "not connected yet" message instead of sending.
+  - Latest drop: swap the href + track name in the ".latest-drop" block
+    below.
+  - To add a 7th page: copy any page, change its <section>, add a
+    matching <a href="yourpage.html"> to the <nav> in all six files.
   You own this page and the account it lives in.
   Page by COCO Systems (@coco.systems).
-  v4 — full rebuild: kawaii Y2K + barbed-wire-gothic aesthetic layered
-  onto a clean, puffy.jp-style sectioned structure (header/nav, hero,
-  promo banner, stacked modules, footer). Original art only — the
-  cursor, barbed-wire frame, and claw-machine stickers are all drawn
-  fresh for this site (assets/*.svg); nothing is reused from Sanrio,
-  Tamagotchi, or any other brand's actual assets, only the *vibe*.
+  v5 — multi-page rebuild: same kawaii Y2K + barbed-wire-gothic look,
+  but Links / Mix / Gallery / Claw / Note each live on their own page
+  now instead of being stacked into one long scroll. Original art
+  only — the cursor, barbed-wire frame, and claw-machine stickers are
+  all drawn fresh for this site (assets/*.svg); nothing is reused
+  from Sanrio, Tamagotchi, or any other brand's actual assets, only
+  the *vibe*.
   ============================================================
 -->
 
@@ -62,7 +57,7 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
     <div class="header-row">
-      <a class="brand" href="#top">
+      <a class="brand" href="index.html">
         <img src="assets/logo-wordmark.png" alt="Mahalo Wubz">
       </a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
@@ -70,12 +65,13 @@
       </button>
     </div>
 
-    <nav class="site-nav" id="siteNav" aria-label="Section links">
-      <a href="#links">Links</a>
-      <a href="#playlist">Mix</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#claw">Claw</a>
-      <a href="#note">Note</a>
+    <nav class="site-nav" id="siteNav" aria-label="Page links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="links.html">Links</a>
+      <a href="mix.html">Mix</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="claw.html">Claw</a>
+      <a href="note.html">Note</a>
     </nav>
 
     <div class="social-row">
@@ -108,113 +104,6 @@
     <span class="drop-text">"Glitter on the 40's vol. 1" — KALANI</span>
   </a>
 
-  <div class="page-body">
-
-    <!-- ============ LINKS ============ -->
-    <section id="links">
-      <div class="section-head">Links</div>
-      <div class="links">
-        <a class="link-card" href="https://www.instagram.com/mahalowubz" target="_blank" rel="noopener">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM18 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="currentColor"/></svg></span>
-          <span class="label">Instagram</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="link-card" href="https://www.instagram.com/channel/AbZJsCnJMsLelj2y/" target="_blank" rel="noopener">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5v3a1 1 0 0 0 1 1h2l5 4v-13l-5 4H5a1 1 0 0 0-1 1Zm12-2.3a5 5 0 0 1 0 7.6m2.6-10.2a8.6 8.6 0 0 1 0 12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="label">Broadcast Channel</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="link-card" href="https://soundcloud.com/kat-harbort" target="_blank" rel="noopener">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13.5v4h1v-4H3Zm2-1v5h1v-5H5Zm2 .5v4.5h1v-4.5H7Zm2-1.5v6h1V11H9Zm2-2v8h1V9h-1Zm2 .5A4.5 4.5 0 0 1 21 14a3.2 3.2 0 0 1-3.2 3.2H13V9.9a3.5 3.5 0 0 1 0-.4Z" fill="currentColor"/></svg></span>
-          <span class="label">SoundCloud</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="link-card" href="https://www.snapchat.com/@biglaniii4k" target="_blank" rel="noopener">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c2.6 0 4.5 2.1 4.5 5v1.6c0 .3.2.5.5.6.7.2 1.5.1 2 .6.3.3.2.8-.2 1l-1.3.6c-.2.1-.3.4-.1.6.5.9 1.4 1.7 2.5 2 .3.1.4.5.1.7-.5.4-1.3.6-2 .8-.1.3-.2.7-.3 1-.1.3-.3.4-.6.3-.6-.1-1.2-.2-1.8 0-.6.2-1.1.6-1.7 1-.7.4-1.5.7-2.6.7s-1.9-.3-2.6-.7c-.6-.4-1.1-.8-1.7-1-.6-.2-1.2-.1-1.8 0-.3.1-.5 0-.6-.3-.1-.3-.2-.7-.3-1-.7-.2-1.5-.4-2-.8-.3-.2-.2-.6.1-.7 1.1-.3 2-1.1 2.5-2 .2-.2.1-.5-.1-.6l-1.3-.6c-.4-.2-.5-.7-.2-1 .5-.5 1.3-.4 2-.6.3-.1.5-.3.5-.6V7c0-2.9 1.9-5 4.5-5Z" fill="currentColor"/></svg></span>
-          <span class="label">Snapchat</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ MONTHLY PLAYLIST ============ -->
-    <section id="playlist">
-      <div class="section-head">This month's mix</div>
-      <div class="playlist-frame">
-        <!-- PLACEHOLDER: swap this src for the real monthly playlist embed URL
-             (SoundCloud "share > embed" or Spotify "share > embed" give you
-             an iframe src to paste in here). Her profile is embedded for now
-             so the section isn't empty. -->
-        <iframe title="Mahalo Wubz — monthly mix" width="100%" height="166" scrolling="no" frameborder="no"
-          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/kat-harbort&color=%23ff6fb5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
-        </iframe>
-      </div>
-    </section>
-
-    <!-- ============ SCRAPBOOK GALLERY ============ -->
-    <section id="gallery">
-      <div class="section-head">Scrapbook</div>
-      <p class="hint-line">Photo slots below — drop real photos into assets/gallery/ and swap the src in each .scrap card.</p>
-      <div class="scrap-grid">
-        <div class="scrap scrap--1"><div class="scrap-placeholder">add a memory ♡</div></div>
-        <div class="scrap scrap--2"><div class="scrap-placeholder">add a memory ♡</div></div>
-        <div class="scrap scrap--3"><div class="scrap-placeholder">add a memory ♡</div></div>
-        <div class="scrap scrap--4"><div class="scrap-placeholder">add a memory ♡</div></div>
-      </div>
-    </section>
-
-    <!-- ============ CLAW MACHINE ============ -->
-    <section id="claw">
-      <div class="section-head">Claw machine</div>
-      <p class="hint-line">One pull, one sticker. The logo sticker is rare — good luck.</p>
-
-      <div class="claw-machine">
-        <div class="claw-glass">
-          <div class="claw-arm" id="clawArm">
-            <div class="claw-cable"></div>
-            <div class="claw-pincer"></div>
-          </div>
-          <div class="claw-prizes" id="clawPrizes" aria-hidden="true"></div>
-        </div>
-        <button class="drop-btn" id="dropBtn">DROP</button>
-      </div>
-
-      <div class="claw-result" id="clawResult" hidden>
-        <img id="clawResultImg" alt="">
-        <p id="clawResultLabel"></p>
-        <a id="clawDownload" class="cta-small" download>Download sticker</a>
-      </div>
-    </section>
-
-    <!-- ============ PASS ME A NOTE ============ -->
-    <section id="note">
-      <div class="section-head">Pass me a note</div>
-      <p class="hint-line">Fold it up, send it over — it lands straight in her inbox.</p>
-
-      <div class="note-widget">
-        <div class="folded-note" id="foldedNote" tabindex="0" role="button" aria-expanded="false" aria-label="Unfold note">
-          <span class="note-seal">♡</span>
-        </div>
-
-        <form class="note-form" id="noteForm" hidden>
-          <label>From (optional)
-            <input type="text" name="name" maxlength="60" placeholder="your name or leave blank">
-          </label>
-          <label>Your note
-            <textarea name="message" maxlength="600" rows="4" required placeholder="say hi..."></textarea>
-          </label>
-          <!-- honeypot field: spam bots fill every input, real people never see or fill this one -->
-          <label class="hp-field" aria-hidden="true">
-            Leave blank <input type="text" name="hp" tabindex="-1" autocomplete="off">
-          </label>
-          <button type="submit" class="cta-small">Send note</button>
-          <p class="note-status" id="noteStatus"></p>
-        </form>
-      </div>
-    </section>
-
-  </div>
-
   <!-- ============ END EDIT SECTION ============ -->
 
   <footer>
@@ -235,7 +124,7 @@
     <p class="motto">⚡ soft inside, sharp around the edges ⚡</p>
     <span class="credit">page by <a href="https://www.instagram.com/coco.systems" target="_blank" rel="noopener">COCO Systems</a></span>
     <a class="back-to-top" href="#top">&uarr; TOP</a>
-    <span class="ver">v4 &middot; kawaii Y2K / barbed-wire rebuild</span>
+    <span class="ver">v5 &middot; multi-page rebuild</span>
   </footer>
 
 </div>
