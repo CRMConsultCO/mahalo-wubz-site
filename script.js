@@ -27,46 +27,147 @@
     return pool[pool.length - 1];
   }
 
+  // Scattered resting spots for the decorative stickers inside the glass
+  // (percentages within the glass box). Kept clear of the very top, where
+  // the arm travels, and the very bottom, where the chute sits.
+  var PRIZE_SLOTS = [
+    { left: 16, top: 34, rot: -10 },
+    { left: 40, top: 24, rot: 9 },
+    { left: 66, top: 38, rot: -14 },
+    { left: 24, top: 58, rot: 7 },
+    { left: 50, top: 64, rot: -5 },
+    { left: 76, top: 54, rot: 13 },
+    { left: 36, top: 76, rot: -9 }
+  ];
+
   var clawPrizesEl = document.getElementById("clawPrizes");
   var clawArm = document.getElementById("clawArm");
+  var clawGlass = document.querySelector(".claw-glass");
+  var heldPrizeImg = document.getElementById("clawHeldPrize");
   var dropBtn = document.getElementById("dropBtn");
   var resultBox = document.getElementById("clawResult");
   var resultImg = document.getElementById("clawResultImg");
   var resultLabel = document.getElementById("clawResultLabel");
   var resultDownload = document.getElementById("clawDownload");
 
-  if (clawPrizesEl) {
-    // Scatter a few non-rare stickers behind the glass as decoration
-    // (the actual pull is independent of what's shown here).
+  function fillPrizeCase() {
+    // Re-scatters the non-rare stickers behind the glass as decoration
+    // (the actual pull odds below are independent of what's shown here).
+    if (!clawPrizesEl) return;
+    clawPrizesEl.innerHTML = "";
     var decorative = STICKERS.filter(function (s) { return s.id !== "logo"; });
-    for (var i = 0; i < 6; i++) {
-      var s = decorative[i % decorative.length];
+    PRIZE_SLOTS.forEach(function (slot) {
+      var s = decorative[Math.floor(Math.random() * decorative.length)];
       var img = document.createElement("img");
       img.src = s.file;
       img.alt = "";
+      img.style.left = slot.left + "%";
+      img.style.top = slot.top + "%";
+      img.style.setProperty("--rot", slot.rot + "deg");
       clawPrizesEl.appendChild(img);
-    }
+    });
   }
 
-  if (dropBtn) {
+  fillPrizeCase();
+
+  // Runs a list of (next)=>{} steps one after another — each step calls
+  // next() itself (usually from a setTimeout) when it's done, so the claw's
+  // travel/descend/grab/rise/carry/release motion reads top to bottom
+  // instead of nesting seven callbacks deep.
+  function runSequence(steps) {
+    var i = 0;
+    (function next() {
+      if (i < steps.length) steps[i++](next);
+    })();
+  }
+
+  if (dropBtn && clawArm) {
     dropBtn.addEventListener("click", function () {
       dropBtn.disabled = true;
-      clawArm.classList.add("is-dropping");
 
-      setTimeout(function () {
-        var prize = weightedPick(STICKERS);
-        clawArm.classList.remove("is-dropping");
+      var slotEls = clawPrizesEl ? Array.prototype.slice.call(clawPrizesEl.children) : [];
+      var targetEl = slotEls.length ? slotEls[Math.floor(Math.random() * slotEls.length)] : null;
+      var targetLeft = targetEl ? parseFloat(targetEl.style.left) : 50;
+      var targetTop = targetEl ? parseFloat(targetEl.style.top) : 55;
+      var prize = weightedPick(STICKERS);
 
-        resultImg.src = prize.file;
-        resultImg.alt = prize.name;
-        resultLabel.textContent = prize.id === "logo" ? "✨ RARE PULL: " + prize.name + " ✨" : prize.name + "!";
-        resultDownload.href = prize.file;
-        resultDownload.setAttribute("download", prize.id + "-sticker");
-        resultBox.hidden = false;
+      runSequence([
+        // 1. the case rattles like something's about to happen
+        function (next) {
+          if (clawGlass) clawGlass.classList.add("is-shaking");
+          setTimeout(function () {
+            if (clawGlass) clawGlass.classList.remove("is-shaking");
+            next();
+          }, 400);
+        },
+        // 2. arm travels sideways to hover over the target sticker
+        function (next) {
+          clawArm.style.setProperty("--arm-x", targetLeft + "%");
+          setTimeout(next, 450);
+        },
+        // 3. arm descends, pincer open
+        function (next) {
+          clawArm.style.setProperty("--drop-depth", (targetTop - 4) + "%");
+          clawArm.classList.add("is-dropping");
+          setTimeout(next, 480);
+        },
+        // 4. pincer squeezes shut on the sticker
+        function (next) {
+          clawArm.classList.add("is-grabbing");
+          if (targetEl) targetEl.classList.add("is-grabbed");
+          if (heldPrizeImg) { heldPrizeImg.src = prize.file; heldPrizeImg.alt = prize.name; }
+          setTimeout(next, 320);
+        },
+        // 5. arm rises, now holding the prize
+        function (next) {
+          clawArm.classList.remove("is-dropping");
+          clawArm.classList.add("is-holding");
+          setTimeout(next, 480);
+        },
+        // 6. arm carries it over to the chute
+        function (next) {
+          clawArm.style.setProperty("--arm-x", "50%");
+          setTimeout(next, 450);
+        },
+        // 7. drops it down the chute and reveals the result
+        function (next) {
+          clawArm.classList.add("is-releasing");
+          setTimeout(function () {
+            clawArm.classList.remove("is-grabbing", "is-holding", "is-releasing");
+            if (targetEl) targetEl.classList.remove("is-grabbed");
+            fillPrizeCase();
 
-        dropBtn.disabled = false;
-      }, 900);
+            resultImg.src = prize.file;
+            resultImg.alt = prize.name;
+            resultLabel.textContent = prize.id === "logo" ? "✨ RARE PULL: " + prize.name + " ✨" : prize.name + "!";
+            resultDownload.href = prize.file;
+            resultDownload.setAttribute("download", prize.id + "-sticker");
+            resultBox.hidden = false;
+            resultBox.classList.remove("pop-in");
+            void resultBox.offsetWidth; // restart the animation on repeat pulls
+            resultBox.classList.add("pop-in");
+            if (prize.id === "logo") spawnConfetti(resultBox);
+
+            dropBtn.disabled = false;
+            next();
+          }, 320);
+        }
+      ]);
     });
+  }
+
+  function spawnConfetti(container) {
+    var colors = ["var(--pink)", "var(--lilac)", "var(--mint)", "var(--yellow)"];
+    for (var i = 0; i < 16; i++) {
+      var bit = document.createElement("span");
+      bit.className = "confetti-bit";
+      bit.style.background = colors[i % colors.length];
+      bit.style.setProperty("--dx", Math.round(Math.random() * 180 - 90) + "px");
+      bit.style.setProperty("--dy", Math.round(Math.random() * -90 - 30) + "px");
+      bit.style.setProperty("--rot", Math.round(Math.random() * 360) + "deg");
+      container.appendChild(bit);
+      (function (el) { setTimeout(function () { el.remove(); }, 900); })(bit);
+    }
   }
 
   // ============================================================
