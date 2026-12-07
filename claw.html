@@ -58,29 +58,32 @@
   <div class="page-body">
     <section id="claw">
       <div class="section-head">Claw machine</div>
-      <p class="hint-line">One pull, one sticker. The logo sticker is rare — good luck.</p>
+      <p class="hint-line">Five coins a round. Steer, drop, pray. Prizes on top are easier to grab, and the gold capsule hides the rare logo sticker.</p>
 
       <div class="claw-machine">
-        <div class="claw-glass">
-          <div class="claw-arm" id="clawArm">
-            <div class="claw-cable"></div>
-            <div class="claw-pincer">
-              <span class="pincer-left"></span>
-              <span class="pincer-right"></span>
-            </div>
-            <img class="claw-held-prize" id="clawHeldPrize" alt="">
-          </div>
-          <div class="claw-prizes" id="clawPrizes" aria-hidden="true"></div>
-          <div class="claw-chute"></div>
+        <canvas id="clawCanvas" width="360" height="470" role="img"
+          aria-label="Claw machine game. Hold the left and right buttons or drag on the glass to aim the claw, then press Drop."></canvas>
+
+        <div class="claw-controls">
+          <button class="joy-btn" id="clawLeft" aria-label="Move claw left">&#9664;</button>
+          <button class="drop-btn" id="clawDrop">DROP</button>
+          <button class="joy-btn" id="clawRight" aria-label="Move claw right">&#9654;</button>
         </div>
-        <button class="drop-btn" id="dropBtn">DROP</button>
+
+        <div class="claw-meta">
+          <button class="mini-btn" id="clawCoin" disabled>+ insert coin</button>
+          <button class="mini-btn" id="clawSound" aria-pressed="true">sound: on</button>
+        </div>
+        <p class="claw-tips">hold &#9664; &#9654; or drag on the glass &middot; space / enter drops on a keyboard</p>
       </div>
 
-      <div class="claw-result" id="clawResult" hidden>
-        <img id="clawResultImg" alt="">
-        <p id="clawResultLabel"></p>
-        <a id="clawDownload" class="cta-small" download>Download sticker</a>
+      <div class="prize-shelf">
+        <div class="shelf-head"><span>your prizes</span><span id="shelfCount">0</span></div>
+        <div class="shelf-row" id="shelfRow"></div>
+        <p class="shelf-empty" id="shelfEmpty">nothing yet. go win something &#9825;</p>
+        <p class="shelf-note">tap a prize to download it</p>
       </div>
+      <p class="sr-only" id="clawLive" aria-live="polite"></p>
     </section>
   </div>
 
@@ -110,5 +113,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="claw-game.js"></script>
 </body>
 </html>
