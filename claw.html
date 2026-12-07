@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claw machine — Mahalo Wubz</title>
+<meta name="description" content="Pull the claw, win a sticker. The Mahalo Wubz logo sticker is rare.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo-wordmark.png">
+</head>
+<body>
+
+
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-wordmark.png" alt="Mahalo Wubz">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span class="toggle-label">Menu</span>
+      </button>
+    </div>
+
+    <nav class="site-nav" id="siteNav" aria-label="Page links">
+      <a href="index.html">Home</a>
+      <a href="links.html">Links</a>
+      <a href="mix.html">Mix</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="claw.html" aria-current="page">Claw</a>
+      <a href="note.html">Note</a>
+    </nav>
+
+    <div class="social-row">
+      <a href="https://www.instagram.com/mahalowubz" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="assets/icons/instagram.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://www.instagram.com/channel/AbZJsCnJMsLelj2y/" target="_blank" rel="noopener" aria-label="Broadcast Channel">
+        <img src="assets/icons/broadcast.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://soundcloud.com/kat-harbort" target="_blank" rel="noopener" aria-label="SoundCloud">
+        <img src="assets/icons/soundcloud.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://www.snapchat.com/@biglaniii4k" target="_blank" rel="noopener" aria-label="Snapchat">
+        <img src="assets/icons/snapchat.svg" alt="" class="social-icon">
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ EDIT YOUR INFO HERE ============ -->
+
+  <div class="page-body">
+    <section id="claw">
+      <div class="section-head">Claw machine</div>
+      <p class="hint-line">One pull, one sticker. The logo sticker is rare — good luck.</p>
+
+      <div class="claw-machine">
+        <div class="claw-glass">
+          <div class="claw-arm" id="clawArm">
+            <div class="claw-cable"></div>
+            <div class="claw-pincer"></div>
+          </div>
+          <div class="claw-prizes" id="clawPrizes" aria-hidden="true"></div>
+        </div>
+        <button class="drop-btn" id="dropBtn">DROP</button>
+      </div>
+
+      <div class="claw-result" id="clawResult" hidden>
+        <img id="clawResultImg" alt="">
+        <p id="clawResultLabel"></p>
+        <a id="clawDownload" class="cta-small" download>Download sticker</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ END EDIT SECTION ============ -->
+
+  <footer>
+    <div class="social-row footer-social">
+      <a href="https://www.instagram.com/mahalowubz" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="assets/icons/instagram.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://www.instagram.com/channel/AbZJsCnJMsLelj2y/" target="_blank" rel="noopener" aria-label="Broadcast Channel">
+        <img src="assets/icons/broadcast.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://soundcloud.com/kat-harbort" target="_blank" rel="noopener" aria-label="SoundCloud">
+        <img src="assets/icons/soundcloud.svg" alt="" class="social-icon">
+      </a>
+      <a href="https://www.snapchat.com/@biglaniii4k" target="_blank" rel="noopener" aria-label="Snapchat">
+        <img src="assets/icons/snapchat.svg" alt="" class="social-icon">
+      </a>
+    </div>
+    <p class="motto">⚡ soft inside, sharp around the edges ⚡</p>
+    <span class="credit">page by <a href="https://www.instagram.com/coco.systems" target="_blank" rel="noopener">COCO Systems</a></span>
+    <a class="back-to-top" href="#top">&uarr; TOP</a>
+    <span class="ver">v6 &middot; light pastel rebuild</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
