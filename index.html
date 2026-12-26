@@ -39,6 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
 <link rel="icon" href="assets/logo-wordmark.png">
 </head>
 <body>
@@ -87,23 +88,23 @@
     <div class="hero-logo-frame">
       <img class="hero-logo" src="assets/logo-wordmark.png" alt="Mahalo Wubz">
     </div>
-    <p class="hero-tagline">a lil tamagotchi wrapped in barbed wire ⚡ soft inside, sharp around the edges ♡</p>
+    <p class="hero-tagline" data-f="tagline">a lil tamagotchi wrapped in barbed wire ⚡ soft inside, sharp around the edges ♡</p>
   </section>
 
   <!-- promo banner: barbed-wire frame highlights whatever is newest -->
-  <a class="latest-drop" href="https://soundcloud.com/kat-harbort/glitter-on-the-40s-vol-1" target="_blank" rel="noopener">
+  <a class="latest-drop" data-f="drop" href="https://soundcloud.com/kat-harbort/glitter-on-the-40s-vol-1" target="_blank" rel="noopener">
     <span class="kicker">⚡ Latest drop</span>
-    <span class="drop-text">"Glitter on the 40's vol. 1" — KALANI</span>
+    <span class="drop-text" data-f="drop-title">"Glitter on the 40's vol. 1" — KALANI</span>
   </a>
 
-  <a class="latest-drop" href="https://www.instagram.com/mahalowubz" target="_blank" rel="noopener">
+  <a class="latest-drop" data-f="show" href="https://www.instagram.com/mahalowubz" target="_blank" rel="noopener">
     <span class="kicker">⚡ Next show</span>
-    <span class="drop-text">Announcing soon. Dates land on Instagram first ♡</span>
+    <span class="drop-text" data-f="show-title">Announcing soon. Dates land on Instagram first ♡</span>
   </a>
 
-  <a class="latest-drop" href="https://www.instagram.com/beyondthebasshtx/p/DbdP4HRRTqA/" target="_blank" rel="noopener">
+  <a class="latest-drop" data-f="feature" href="https://www.instagram.com/beyondthebasshtx/p/DbdP4HRRTqA/" target="_blank" rel="noopener">
     <span class="kicker">⚡ Artist feature</span>
-    <span class="drop-text">Beyond The Bass with Mahalo Wubz</span>
+    <span class="drop-text" data-f="feature-title">Beyond The Bass with Mahalo Wubz</span>
   </a>
 
   <!-- ============ END EDIT SECTION ============ -->
@@ -130,6 +131,7 @@
 
 </div>
 
+<script src="fx.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

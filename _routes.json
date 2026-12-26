@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/*"], "exclude": ["/assets/*", "/style.css", "/themes.css", "/script.js", "/fx.js", "/claw-game.js"] }

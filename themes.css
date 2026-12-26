@@ -1,0 +1,29 @@
+/* Seasonal looks. Each one only changes colors, so every page keeps working.
+   Text on the page uses --page-*, and text on cards keeps --ink. */
+:root { --page-text: #2c0a2a; --page-soft: #7a5d78; --head-bg: rgba(255,246,253,.92); --frame: linear-gradient(160deg,#1f0a1d,#2c0a2a 70%); --accent: #2bbd84; --loud: #ff2f92; --drift: #ff6fb5; }
+[data-theme="valentine"] { --bg-a:#4a0216; --bg-b:#7d0526; --bg-c:#a80f3a; --bg-d:#c4245a; --page-text:#fff0f3; --page-soft:#ffd0da; --head-bg:rgba(62,2,19,.94); --frame:linear-gradient(160deg,#120006,#3a0011 75%); --pink-deep:#ff3b63; --lilac:#ff9db4; --pastel-lilac:#ff9db4; --pastel-mint:#ffc2cf; --yellow:#ffc2cf; --mint:#b3123b; --accent:#b3123b; --loud:#ffd0da; --drift:#ff5c7f; }
+[data-theme="spring"] { --bg-a:#f4ffe3; --bg-b:#dcf7d0; --bg-c:#ffe3ef; --bg-d:#ffd3e4; --page-text:#17331f; --page-soft:#446350; --head-bg:rgba(246,255,234,.94); --frame:linear-gradient(160deg,#0b1f12,#1a3a24 75%); --pink-deep:#f2629c; --lilac:#8fd18a; --pastel-lilac:#b9e6a9; --pastel-mint:#ffd3e4; --yellow:#ffe45e; --mint:#24804a; --accent:#24804a; --loud:#c2286b; --drift:#f58bb5; }
+[data-theme="summer"] { --bg-a:#ffe36e; --bg-b:#ffb14a; --bg-c:#ff7a59; --bg-d:#ff4f8b; --page-text:#3a0a1c; --page-soft:#5e1a2b; --head-bg:rgba(255,232,140,.95); --frame:linear-gradient(160deg,#14052b,#3b0f52 75%); --pink-deep:#00c2c7; --lilac:#00c2c7; --pastel-lilac:#00c2c7; --pastel-mint:#ffe36e; --yellow:#5ff0e4; --mint:#d1275c; --accent:#d1275c; --loud:#3a0a1c; --drift:#fff3b0; }
+[data-theme="halloween"] { --bg-a:#08060d; --bg-b:#150a26; --bg-c:#2a0f45; --bg-d:#5b1a05; --page-text:#f6eeff; --page-soft:#cbb8e6; --head-bg:rgba(10,6,18,.95); --frame:linear-gradient(160deg,#000,#1d0b30 75%); --pink-deep:#ff7a1a; --lilac:#ff7a1a; --pastel-lilac:#ff7a1a; --pastel-mint:#8cff4f; --yellow:#8cff4f; --mint:#7a2bd1; --accent:#7a2bd1; --loud:#ff9a4d; --drift:#8cff4f; }
+[data-theme="winter"] { --bg-a:#061229; --bg-b:#0d2549; --bg-c:#1f4a7a; --bg-d:#2f6f9f; --page-text:#f0f8ff; --page-soft:#bfdcf2; --head-bg:rgba(6,18,41,.94); --frame:linear-gradient(160deg,#02060f,#0c1f3d 75%); --pink-deep:#7fd4ff; --lilac:#7fd4ff; --pastel-lilac:#7fd4ff; --pastel-mint:#dff4ff; --yellow:#cfeeff; --mint:#1c5fa8; --accent:#1c5fa8; --loud:#cfeeff; --drift:#e8f7ff; }
+
+.site-header { background: var(--head-bg); border-bottom-color: var(--page-text); }
+.site-nav a { color: var(--page-soft); }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+.hero-logo-frame { background: var(--frame); }
+.hero-tagline, .hint-line, footer .credit { color: var(--page-soft); }
+section .section-head { color: var(--page-text); text-shadow: none; }
+.latest-drop .kicker { color: var(--accent); }
+footer .motto { color: var(--loud); }
+footer .credit a { color: var(--page-text); text-decoration: underline; }
+footer .back-to-top { color: var(--page-text); border-color: var(--page-text); }
+footer .back-to-top:hover { color: var(--ink); }
+
+.fx { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx svg { position: absolute; top: -40px; fill: var(--drift); animation: fx-fall linear infinite; }
+.fx.up svg { top: auto; bottom: -40px; animation-name: fx-rise; }
+.fx.fly svg { top: var(--y); left: -60px !important; animation-name: fx-fly; }
+@keyframes fx-fall { to { transform: translate(var(--dx), 112vh) rotate(var(--turn)); } }
+@keyframes fx-rise { to { transform: translate(var(--dx), -112vh); } }
+@keyframes fx-fly { 50% { transform: translate(55vw, -50px) scaleY(.75); } to { transform: translate(115vw, 20px); } }
+@media (prefers-reduced-motion: reduce) { .fx { display: none; } }
